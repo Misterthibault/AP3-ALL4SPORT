@@ -64,7 +64,7 @@ final class PanierController extends AbstractController
     #[Route('/panier/ajouter/{id}', name: 'app_panier_ajouter', methods: ['POST'])]
     public function ajouter(Produit $produit, Request $request): Response
     {
-        if (!$this->isCsrfTokenValid('panier_ajouter_'.$produit->getId(), $request->getPayload()->getString('_token'))) {
+        if (!$this->isCsrfTokenValid('panier_ajouter_' . $produit->getId(), $request->getPayload()->getString('_token'))) {
             throw $this->createAccessDeniedException('Jeton CSRF invalide.');
         }
 
@@ -86,7 +86,7 @@ final class PanierController extends AbstractController
     #[Route('/panier/modifier/{id}', name: 'app_panier_modifier', methods: ['POST'])]
     public function modifier(Produit $produit, Request $request): Response
     {
-        if (!$this->isCsrfTokenValid('panier_modifier_'.$produit->getId(), $request->getPayload()->getString('_token'))) {
+        if (!$this->isCsrfTokenValid('panier_modifier_' . $produit->getId(), $request->getPayload()->getString('_token'))) {
             throw $this->createAccessDeniedException('Jeton CSRF invalide.');
         }
 
@@ -113,7 +113,7 @@ final class PanierController extends AbstractController
     #[Route('/panier/supprimer/{id}', name: 'app_panier_supprimer', methods: ['POST'])]
     public function supprimer(Produit $produit, Request $request): Response
     {
-        if (!$this->isCsrfTokenValid('panier_supprimer_'.$produit->getId(), $request->getPayload()->getString('_token'))) {
+        if (!$this->isCsrfTokenValid('panier_supprimer_' . $produit->getId(), $request->getPayload()->getString('_token'))) {
             throw $this->createAccessDeniedException('Jeton CSRF invalide.');
         }
 

@@ -8,6 +8,10 @@
 
 <h1>Votre profil</h1>
 
+    {% for message in app.flashes('success') %}
+        <p class="profile-success-message">{{ message }}</p>
+    {% endfor %}
+
     <div class="product-table-wrap">
         <table class="product-table">
             <thead>
@@ -34,6 +38,8 @@
             </tbody>
         </table>
     </div>
+
+    <a class="product-primary-link" href="{{ path('app_profil_modifier') }}">Modifier mes informations</a>
 
     <h2>Vos commandes</h2>
 

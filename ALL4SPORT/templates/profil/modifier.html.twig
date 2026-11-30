@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier mon profil{% endblock %}
+
+{% block body %}
+    <main class="product-page product-form-page profile-edit-page">
+        <a href="{{ path('app_profil') }}">&larr; Retour à mon profil</a>
+        <h1>Modifier mes informations</h1>
+
+        {{ form_errors(form) }}
+        {{ form_start(form, {'attr': {'class': 'profile-edit-form'}}) }}
+            {{ form_row(form.nom) }}
+            {{ form_row(form.prenom) }}
+            {{ form_row(form.email) }}
+            {{ form_row(form.adresse) }}
+            {{ form_row(form.telephone) }}
+            {{ form_row(form.date_naissance) }}
+
+            <h2 class="profile-password-heading">Changer le mot de passe</h2>
+            <p>Laissez ces champs vides si vous ne souhaitez pas changer votre mot de passe.</p>
+            {{ form_row(form.currentPassword) }}
+            {{ form_row(form.newPassword.first) }}
+            {{ form_row(form.newPassword.second) }}
+
+            <button type="submit" class="btn">Enregistrer les modifications</button>
+        {{ form_end(form) }}
+    </main>
+{% endblock %}
