@@ -7,34 +7,52 @@ import './stimulus_bootstrap.js';
  */
 import './styles/app.css';
 
-const menuToggle = document.querySelector('.menu-toggle');
-const siteNavigation = document.querySelector('.site-navigation');
-const headerActions = siteNavigation?.querySelector('.header-actions');
+const closeMenu = (menuToggle) => {
+    const navigationId = menuToggle.getAttribute('aria-controls');
+    const headerActions = navigationId ? document.getElementById(navigationId) : null;
 
-if (menuToggle && headerActions) {
-    const closeMenu = () => {
-        menuToggle.setAttribute('aria-expanded', 'false');
-        headerActions.classList.remove('is-open');
-    };
+    menuToggle.setAttribute('aria-expanded', 'false');
+    headerActions?.classList.remove('is-open');
+};
 
-    menuToggle.addEventListener('click', () => {
+document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) {
+        return;
+    }
+
+    const menuToggle = event.target.closest('.menu-toggle');
+    if (menuToggle instanceof HTMLButtonElement) {
+        const navigationId = menuToggle.getAttribute('aria-controls');
+        const headerActions = navigationId ? document.getElementById(navigationId) : null;
+
+        if (!headerActions) {
+            return;
+        }
+
         const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
         menuToggle.setAttribute('aria-expanded', String(!isOpen));
         headerActions.classList.toggle('is-open', !isOpen);
-    });
+        return;
+    }
 
-    headerActions.addEventListener('click', (event) => {
-        if (event.target instanceof Element && event.target.closest('a')) {
-            closeMenu();
+    if (event.target.closest('.header-actions a')) {
+        const openMenuToggle = document.querySelector('.menu-toggle[aria-expanded="true"]');
+        if (openMenuToggle instanceof HTMLButtonElement) {
+            closeMenu(openMenuToggle);
         }
-    });
+    }
+});
 
-    document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
-            closeMenu();
-            menuToggle.focus();
-        }
-    });
-}
+document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') {
+        return;
+    }
+
+    const openMenuToggle = document.querySelector('.menu-toggle[aria-expanded="true"]');
+    if (openMenuToggle instanceof HTMLButtonElement) {
+        closeMenu(openMenuToggle);
+        openMenuToggle.focus();
+    }
+});
 
 console.log('This log comes from assets/app.js - welcome to AssetMapper! 🎉');
