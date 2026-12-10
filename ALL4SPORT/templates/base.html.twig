@@ -22,11 +22,15 @@
     <body>
 
         <header class="site-header">
-            <div>
+            <div class="site-brand">
                 <a href="{{ path('app_accueil') }}"><img class="site-logo" src="{{ asset('images/Logo_ALL4SPORT.jpg') }}" alt="All4Sport"></a>
             </div>
-            <div>
-                <nav class="header-actions" aria-label="Navigation principale">
+            <div class="site-navigation">
+                <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation">
+                    <span class="menu-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+                    <span>Menu</span>
+                </button>
+                <nav class="header-actions" id="main-navigation" aria-label="Navigation principale">
                     {% if app.user %}
                         <a class="button button-danger" href="{{ path('app_logout') }}">Déconnecter</a>
                     {% else %}
