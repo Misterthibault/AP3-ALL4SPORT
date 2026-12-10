@@ -9,9 +9,13 @@ use App\Entity\LigneCommande;
 use App\Entity\Produit;
 use App\Repository\ProduitRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
+use Symfony\Component\Mailer\MailerInterface;
+use Symfony\Component\Mime\Email;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
@@ -129,6 +133,8 @@ final class PanierController extends AbstractController
         Request $request,
         ProduitRepository $produitRepository,
         EntityManagerInterface $entityManager,
+        MailerInterface $mailer,
+        LoggerInterface $logger,
     ): Response {
         if (!$this->isCsrfTokenValid('panier_commander', $request->getPayload()->getString('_token'))) {
             throw $this->createAccessDeniedException('Jeton CSRF invalide.');
@@ -205,7 +211,28 @@ final class PanierController extends AbstractController
         });
 
         $request->getSession()->remove(self::CART_KEY);
-        $this->addFlash('success', sprintf('Votre commande n°%d a bien été enregistrée.', $commande->getId()));
+        try {
+            $mailer->send((new Email())
+                ->from('no-reply@all4sport.local')
+                ->to($client->getUserIdentifier())
+                ->subject(sprintf('Confirmation de votre commande n°%d', $commande->getId()))
+                ->html($this->renderView('emails/commande_confirmee.html.twig', [
+                    'commande' => $commande,
+                    'client' => $client,
+                ]))
+                ->text($this->renderView('emails/commande_confirmee.txt.twig', [
+                    'commande' => $commande,
+                    'client' => $client,
+                ])));
+
+            $this->addFlash('success', sprintf('Votre commande n°%d a bien été enregistrée. Un e-mail de confirmation vous a été envoyé.', $commande->getId()));
+        } catch (TransportExceptionInterface $exception) {
+            $logger->error('Impossible d’envoyer l’e-mail de confirmation de commande.', [
+                'commande_id' => $commande->getId(),
+                'exception' => $exception,
+            ]);
+            $this->addFlash('error', sprintf('Votre commande n°%d est enregistrée, mais l’e-mail de confirmation n’a pas pu être envoyé.', $commande->getId()));
+        }
 
         return $this->redirectToRoute('app_panier');
     }

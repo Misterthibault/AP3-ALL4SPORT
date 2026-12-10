@@ -1,0 +1,18 @@
+<h1>Votre commande a bien été prise en compte</h1>
+
+<p>Bonjour {{ client.prenom }},</p>
+<p>Nous avons bien enregistré votre commande n°{{ commande.id }} du {{ commande.dateCommande|date('d/m/Y') }}.</p>
+
+<h2>Détails de la commande</h2>
+<ul style="list-style: none; padding-left: 0;">
+    {% for ligne in commande.lignes %}
+        <li>
+            {{ ligne.nomProduit }} - {{ ligne.quantite }} × {{ ligne.prixUnitaire|number_format(2, ',', ' ') }} €
+            = {{ (ligne.quantite * ligne.prixUnitaire)|number_format(2, ',', ' ') }} €
+        </li>
+    {% endfor %}
+</ul>
+
+<p><strong>Total : {{ commande.coutTotal|number_format(2, ',', ' ') }} €</strong></p>
+<p>Adresse de livraison : {{ commande.addresseLivraison }}</p>
+<p>Merci pour votre commande,<br>L’équipe ALL4SPORT</p>

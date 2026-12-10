@@ -24,6 +24,13 @@ Gestion de compte client, de leur commande et de leur historique.
 Gestion du stockage des magasins et des entrepots
 Chiffrer les données des clients et assurer une sécurité
 
+## E-mails de confirmation de commande
+
+Les confirmations sont envoyées via Mailpit en environnement local. Depuis le
+dossier `ALL4SPORT`, démarrez le service avec `mailpit.exe dans le cmd dans le dossier ou se trouve mailpit`, puis
+consultez les e-mails reçus sur [http://localhost:8025](http://localhost:8025). (ne pas oublier la commande `php bin/console messenger:consume async -vv` pour actualiser les e-mails envoyés).
+Le serveur SMTP local écoute sur le port `1025`.
+
 ------------------------------
 
 ## Journal de bord
