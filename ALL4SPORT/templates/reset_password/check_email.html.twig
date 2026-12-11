@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}E-mail de réinitialisation envoyé{% endblock %}
+
+{% block body %}
+    <main class="reset-password-page">
+        <section class="reset-password-card reset-password-check">
+            <h1>Vérifiez votre e-mail</h1>
+            <p>
+                Si un compte correspond à cette adresse e-mail, un message contenant un lien de réinitialisation vient d'être envoyé.
+                Ce lien expire dans {{ resetToken.expirationMessageKey|trans(resetToken.expirationMessageData, 'ResetPasswordBundle') }}.
+            </p>
+            <p>
+                Si vous ne recevez pas d'e-mail, vérifiez vos courriers indésirables ou
+                <a href="{{ path('app_forgot_password_request') }}">réessayez</a>.
+            </p>
+        </section>
+    </main>
+{% endblock %}

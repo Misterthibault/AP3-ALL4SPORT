@@ -6,12 +6,9 @@ use App\Entity\Client;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\DateType;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
-use Symfony\Component\Form\Extension\Core\Type\PasswordType;
-use Symfony\Component\Form\Extension\Core\Type\RepeatedType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
-use Symfony\Component\Validator\Constraints\Length;
 
 class ProfilType extends AbstractType
 {
@@ -29,33 +26,6 @@ class ProfilType extends AbstractType
             ->add('date_naissance', DateType::class, [
                 'label' => 'Date de naissance',
                 'widget' => 'single_text',
-            ])
-            ->add('currentPassword', PasswordType::class, [
-                'label' => 'Mot de passe actuel',
-                'mapped' => false,
-                'required' => false,
-                'attr' => ['autocomplete' => 'current-password'],
-            ])
-            ->add('newPassword', RepeatedType::class, [
-                'type' => PasswordType::class,
-                'mapped' => false,
-                'required' => false,
-                'invalid_message' => 'Les nouveaux mots de passe ne correspondent pas.',
-                'first_options' => [
-                    'label' => 'Nouveau mot de passe',
-                    'attr' => ['autocomplete' => 'new-password'],
-                ],
-                'second_options' => [
-                    'label' => 'Confirmer le nouveau mot de passe',
-                    'attr' => ['autocomplete' => 'new-password'],
-                ],
-                'constraints' => [
-                    new Length(
-                        min: 6,
-                        minMessage: 'Le mot de passe doit contenir au moins {{ limit }} caractères.',
-                        max: 4096,
-                    ),
-                ],
             ])
         ;
     }

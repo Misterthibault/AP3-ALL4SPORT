@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Choisir un nouveau mot de passe{% endblock %}
+
+{% block body %}
+    <main class="reset-password-page">
+        <section class="reset-password-card">
+            <h1>Choisir un nouveau mot de passe</h1>
+
+            {{ form_start(resetForm, {'attr': {'class': 'reset-password-form'}}) }}
+                {{ form_row(resetForm.plainPassword) }}
+                <button class="btn btn-primary" type="submit">Enregistrer le nouveau mot de passe</button>
+            {{ form_end(resetForm) }}
+        </section>
+    </main>
+{% endblock %}

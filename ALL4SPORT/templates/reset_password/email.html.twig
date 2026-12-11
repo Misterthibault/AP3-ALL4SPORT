@@ -1,0 +1,37 @@
+<style>
+    .reset-password-email {
+        max-width: 600px;
+        margin: 0 auto;
+        padding: 24px;
+        color: #20382a;
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+    }
+
+    .reset-password-email h1 {
+        color: #17324d;
+        font-size: 24px;
+    }
+
+    .reset-password-email a {
+        display: inline-block;
+        padding: 12px 18px;
+        border-radius: 6px;
+        background: #F86E00;
+        color: #fff;
+        font-weight: 700;
+        text-decoration: none;
+    }
+</style>
+
+<div class="reset-password-email">
+    <h1>Bonjour !</h1>
+
+    <p>Pour réinitialiser votre mot de passe, cliquez sur le lien suivant :</p>
+
+    <a href="{{ url('app_reset_password', {token: resetToken.token}) }}">Réinitialiser mon mot de passe</a>
+
+    <p>Ce lien expire dans {{ resetToken.expirationMessageKey|trans(resetToken.expirationMessageData, 'ResetPasswordBundle') }}.</p>
+
+    <p>L'équipe All4Sport</p>
+</div>

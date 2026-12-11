@@ -17,10 +17,8 @@
             {{ form_row(form.date_naissance) }}
 
             <h2 class="profile-password-heading">Changer le mot de passe</h2>
-            <p>Laissez ces champs vides si vous ne souhaitez pas changer votre mot de passe.</p>
-            {{ form_row(form.currentPassword) }}
-            {{ form_row(form.newPassword.first) }}
-            {{ form_row(form.newPassword.second) }}
+            <p>Vous recevrez un e-mail contenant un lien sécurisé pour choisir un nouveau mot de passe.</p>
+            <a class="product-primary-link" href="{{ path('app_forgot_password_request') }}">Changer mon mot de passe</a>
 
             <button type="submit" class="btn">Enregistrer les modifications</button>
         {{ form_end(form) }}

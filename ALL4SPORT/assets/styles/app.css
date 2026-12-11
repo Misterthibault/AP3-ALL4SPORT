@@ -354,6 +354,72 @@ form ul {
     color: #9b3427;
 }
 
+    /* Réinitialisation du mot de passe */
+    .reset-password-page {
+        box-sizing: border-box;
+        display: grid;
+        min-height: calc(100vh - 96px);
+        place-items: center;
+        padding: 2rem 1rem;
+        font-family: "Segoe UI", sans-serif;
+    }
+
+    .reset-password-card {
+        box-sizing: border-box;
+        width: min(100%, 560px);
+        padding: 2rem;
+        border: 1px solid #dce3d9;
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 12px 32px rgb(28 49 34 / 10%);
+    }
+
+    .reset-password-card h1 {
+        margin: 0 0 1.5rem;
+        color: #17324d;
+        font-size: clamp(1.65rem, 5vw, 2rem);
+    }
+
+    .reset-password-form {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .reset-password-help {
+        margin: 0 0 1.25rem;
+        color: #68776b;
+        line-height: 1.55;
+    }
+
+    .reset-password-check p {
+        margin: 0 0 1rem;
+        color: #526456;
+        line-height: 1.65;
+    }
+
+    .reset-password-check p:last-child {
+        margin-bottom: 0;
+    }
+
+    .reset-password-check a {
+        color: #F86E00;
+        font-weight: 700;
+    }
+
+    .reset-password-alert {
+        box-sizing: border-box;
+        width: min(100%, 560px);
+        margin: 0 auto 1rem;
+        padding: 0.75rem 1rem;
+        border-radius: 6px;
+        background: #fcebea;
+        color: #852c26;
+    }
+
 /* Pages de gestion et de détail des produits */
 .product-page {
     box-sizing: border-box;
@@ -1159,6 +1225,15 @@ form ul {
     }
 
     .login-form {
+        padding: 1.25rem;
+    }
+
+    .reset-password-page {
+        min-height: calc(100vh - 84px);
+        padding: 1rem;
+    }
+
+    .reset-password-card {
         padding: 1.25rem;
     }
 

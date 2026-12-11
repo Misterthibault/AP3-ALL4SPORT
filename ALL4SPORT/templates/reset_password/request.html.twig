@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Réinitialiser votre mot de passe{% endblock %}
+
+{% block body %}
+    <main class="reset-password-page">
+        {% for flash_error in app.flashes('reset_password_error') %}
+            <div class="reset-password-alert" role="alert">{{ flash_error }}</div>
+        {% endfor %}
+
+        <section class="reset-password-card">
+            <h1>Réinitialiser votre mot de passe</h1>
+
+            {{ form_start(requestForm, {'attr': {'class': 'reset-password-form'}}) }}
+                {{ form_row(requestForm.email) }}
+                <p class="reset-password-help">
+                    Saisissez votre adresse e-mail. Nous vous enverrons un lien
+                    sécurisé pour réinitialiser votre mot de passe.
+                </p>
+
+                <button class="btn btn-primary" type="submit">Envoyer le lien de réinitialisation</button>
+            {{ form_end(requestForm) }}
+        </section>
+    </main>
+{% endblock %}
